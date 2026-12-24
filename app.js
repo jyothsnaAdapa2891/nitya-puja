@@ -69,7 +69,7 @@ const FESTIVALS = [
 const view = document.getElementById('view'), player = document.getElementById('player');
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const button = (cls, text, fn) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; };
-const go = id => { location.hash = id ? '#' + id : '#'; };
+const go = id => { savePlace(); location.hash = id ? '#' + id : '#'; };
 
 const SIZES = [18, 20, 22, 25, 28, 32, 36];
 let size = 2;
@@ -154,17 +154,49 @@ async function awake() {
 }
 document.addEventListener('visibilitychange', awake);
 
+// Long prayers reopen at the verse where she stopped; finishing one, or going back to the top, starts it over
+// A place is a verse, or a single line in the 108 names and other long passages
+const spots = art => [...art.children].flatMap(c => c.children.length > 4 ? [...c.children] : [c]);
+const verseAtTop = art => {
+  const top = view.querySelector('.bar').getBoundingClientRect().bottom + 9;
+  return spots(art).findIndex(c => c.getBoundingClientRect().bottom > top);
+};
+const isLong = art => art.offsetHeight > innerHeight * 4;
+let open = null, saving = 0;
+function savePlace() {
+  clearTimeout(saving); saving = 0;
+  if (!open) return;
+  const art = view.querySelector('article'), last = [...art.querySelectorAll('.verse')].pop();
+  if (!last || !isLong(art)) return;
+  const i = verseAtTop(art);
+  const done = last.getBoundingClientRect().bottom <= innerHeight;
+  try { if (done || i < 1) localStorage.removeItem('place:' + open); else localStorage.setItem('place:' + open, i + '/' + spots(art).length); } catch {}
+}
+function returnToPlace() {
+  let place = null;
+  try { place = localStorage.getItem('place:' + open); } catch {}
+  const art = view.querySelector('article'), all = spots(art), [i, n] = (place || '').split('/').map(Number);
+  if (!place || n !== all.length || !isLong(art)) return;
+  scrollTo(0, scrollY + all[i].getBoundingClientRect().top - view.querySelector('.bar').offsetHeight - 8);
+}
+addEventListener('scroll', () => { if (open && !saving) saving = setTimeout(savePlace, 200); }, { passive: true });
+addEventListener('pagehide', savePlace);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') savePlace(); });
+
 const ALL = [...PRAYERS.filter(p => p.id !== 'gita' && !p.items), ...VENKATESWARA, ...GITA, ...FESTIVALS.flatMap(f => f.items)], scrolled = {};
 let here = null;
 function route() {
   const id = location.hash.slice(1), p = ALL.find(x => x.id === id && ready(x)), f = [...FESTIVALS, ...PRAYERS].find(x => x.id === id && x.items);
   if (here !== null && !reading) scrolled[here] = scrollY; // come back to the same place in a list
+  clearTimeout(saving); saving = 0; open = null; // already saved: by now the phone may have jumped to the top
   stop();
   view.replaceChildren(p ? reader(p) : f ? list(f.name, f.items, f.back ?? 'pandugalu') : id === 'gita' ? list('భగవద్గీత', GITA, '')
     : id === 'pandugalu' ? list('పండుగలు', FESTIVALS) : list('నిత్య పూజ', PRAYERS));
   document.title = p ? p.title || p.name : f ? f.name : 'నిత్య పూజ';
   here = id; reading = !!p;
-  scrollTo(0, p ? 0 : scrolled[id] || 0); awake();
+  scrollTo(0, p ? 0 : scrolled[id] || 0);
+  if (p) { open = p.text || p.id; returnToPlace(); }
+  awake();
 }
 addEventListener('hashchange', route);
 history.scrollRestoration = 'manual';
