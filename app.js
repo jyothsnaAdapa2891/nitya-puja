@@ -79,18 +79,20 @@ const applySize = () => document.documentElement.style.setProperty('--read', SIZ
 // A prayer shows once the app has its words or a recording of it
 const ready = p => p.items || p.id === 'gita' || TEXTS[p.text || p.id] || AUDIO.has(p.text || p.id);
 
+function tabs(title) {
+  const nav = el('nav', 'tabs');
+  for (const [name, id] of [['నిత్య పూజ', ''], ['పండుగలు', 'pandugalu'], ['క్యాలెండర్', 'calendar']]) {
+    const b = button('tab', name, () => go(id));
+    if (name === title) b.setAttribute('aria-current', 'page');
+    nav.append(b);
+  }
+  return nav;
+}
+
 function list(title, items, back) {
   const box = el('div', 'list');
   if (back != null) box.append(button('home', '‹ వెనుకకు', () => go(back)), el('h1', '', title));
-  else {
-    const tabs = el('nav', 'tabs');
-    for (const [name, id] of [['నిత్య పూజ', ''], ['పండుగలు', 'pandugalu']]) {
-      const b = button('tab', name, () => go(id));
-      if (name === title) b.setAttribute('aria-current', 'page');
-      tabs.append(b);
-    }
-    box.append(tabs);
-  }
+  else box.append(tabs(title));
   const ul = el('ul');
   for (const p of items.filter(ready)) {
     const b = button('item', p.name, () => go(p.id));
@@ -183,6 +185,102 @@ addEventListener('scroll', () => { if (open && !saving) saving = setTimeout(save
 addEventListener('pagehide', savePlace);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') savePlace(); });
 
+// Telugu calendar: #calendar is this month, then #calendar/2027, #calendar/2027-01 and #calendar/2027-01-15. The days come from calendar.js
+const WEEK = ['ఆది', 'సోమ', 'మంగళ', 'బుధ', 'గురు', 'శుక్ర', 'శని'];
+const MONTHS = ['జనవరి', 'ఫిబ్రవరి', 'మార్చి', 'ఏప్రిల్', 'మే', 'జూన్', 'జూలై', 'ఆగస్టు', 'సెప్టెంబర్', 'అక్టోబర్', 'నవంబర్', 'డిసెంబర్'];
+const MASAM = ['చైత్రం', 'వైశాఖం', 'జ్యేష్ఠం', 'ఆషాఢం', 'శ్రావణం', 'భాద్రపదం', 'ఆశ్వయుజం', 'కార్తీకం', 'మార్గశిరం', 'పుష్యం', 'మాఘం', 'ఫాల్గుణం'];
+const YEARS = 'ప్రభవ విభవ శుక్ల ప్రమోదూత ప్రజోత్పత్తి ఆంగీరస శ్రీముఖ భావ యువ ధాత ఈశ్వర బహుధాన్య ప్రమాథి విక్రమ వృష చిత్రభాను స్వభాను తారణ పార్థివ వ్యయ సర్వజిత్తు సర్వధారి విరోధి వికృతి ఖర నందన విజయ జయ మన్మథ దుర్ముఖి హేవిళంబి విళంబి వికారి శార్వరి ప్లవ శుభకృతు శోభకృతు క్రోధి విశ్వావసు పరాభవ ప్లవంగ కీలక సౌమ్య సాధారణ విరోధికృతు పరీధావి ప్రమాదీచ ఆనంద రాక్షస నల పింగళ కాళయుక్తి సిద్ధార్థి రౌద్రి దుర్మతి దుందుభి రుధిరోద్గారి రక్తాక్షి క్రోధన అక్షయ'.split(' ');
+const MARK = { good: ['✓', 'మంచి రోజు'], mixed: ['~', 'మధ్యస్థం'], bad: ['✕', 'మంచిది కాదు'] };
+const today = () => Math.floor(Date.now() / 864e5 + 5.5 / 24); // the date in India
+const dateOf = d => { const x = new Date(d * 864e5); return [x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate()]; };
+const two = n => String(n).padStart(2, '0');
+const monthId = (y, m) => { const d = new Date(Date.UTC(y, m, 1)); return `calendar/${d.getUTCFullYear()}-${two(d.getUTCMonth() + 1)}`; };
+const dayId = d => { const [y, m, n] = dateOf(d); return `calendar/${y}-${two(m + 1)}-${two(n)}`; };
+const masam = m => (m.extra ? 'అధిక ' : '') + MASAM[m.name];
+const FIRST = 2020, LAST = 2099;
+
+function clock(t, d) { // [part of the day, 7:39], said the way she would say it
+  const all = Math.floor(t * 1440 + 1e-6), min = all - d * 1440, h = Math.floor(min / 60) % 24, late = min >= 1440 ? 'మరుసటి రోజు ' : '';
+  return [late + (h < 3 ? 'రాత్రి' : h < 6 ? 'తెల్లవారుజామున' : h < 12 ? 'ఉదయం' : h < 16 ? 'మధ్యాహ్నం' : h < 19 ? 'సాయంత్రం' : 'రాత్రి'), `${h % 12 || 12}:${two(all % 60)}`];
+}
+const said = (t, d) => clock(t, d).join(' ');
+function between([a, b], d) { const x = clock(a, d), y = clock(b, d); return `${x.join(' ')} నుండి ${x[0] === y[0] ? y[1] : y.join(' ')} వరకు`; }
+
+const stepper = (title, open, before, after, names) => {
+  const row = el('div', 'stepper'), a = button('step', '‹', before), b = button('step', '›', after), t = open ? button('step-title', title, open) : el('h1', 'step-title', title);
+  a.setAttribute('aria-label', names[0]); b.setAttribute('aria-label', names[1]); a.disabled = !before; b.disabled = !after;
+  row.append(a, t, b); return row;
+};
+
+function monthPage(y, m) {
+  const box = el('div', 'list'), first = Panchangam.dayNumber(y, m, 1), last = Panchangam.dayNumber(y, m + 1, 1) - 1, now = today(), t = Panchangam.day(now), card = el('div', 'month');
+  const todayButton = button('item today', `ఈ రోజు – ${t.tithis[0].end < now + 0.5 ? t.tithis[0].name + ', ' + t.tithis[1].name : t.tithis[0].name}`, () => go(dayId(now)));
+  todayButton.append(el('small', '', [...t.festivals.map(f => f.name), MARK[t.mark][1]].join(', ')));
+  box.append(tabs('క్యాలెండర్'), todayButton);
+  card.append(stepper(`${MONTHS[m]} ${y} ▾`, () => go('calendar/' + y), y === FIRST && m === 0 ? null : () => go(monthId(y, m - 1)), y === LAST && m === 11 ? null : () => go(monthId(y, m + 1)), ['ముందు నెల', 'తర్వాత నెల']));
+  const a = Panchangam.day(first), b = Panchangam.day(last), names = [];
+  for (let d = first; d <= last; d++) { const n = masam(Panchangam.day(d).month); if (!names.includes(n)) names.push(n); }
+  card.append(el('p', 'masam', `${names.join(' – ')}\nశ్రీ ${a.year === b.year ? YEARS[a.year] : YEARS[a.year] + ' – ' + YEARS[b.year]} నామ సంవత్సరం`));
+  const grid = el('div', 'grid');
+  for (const w of WEEK) grid.append(el('span', 'week', w));
+  const feasts = el('ul');
+  for (let d = first; d <= last; d++) {
+    const x = Panchangam.day(d), n = d - first + 1, name = x.tithis[0].name, c = button(`day ${x.festivals.length ? 'feast' : x.mark}`, '', () => go(dayId(d)));
+    c.append(el('b', '', n), el('i', '', x.festivals.length ? '★' : MARK[x.mark][0]), el('span', name.length > 7 ? 'long' : '', name));
+    c.setAttribute('aria-label', [`${n} ${MONTHS[m]}`, name, ...x.festivals.map(f => f.name), MARK[x.mark][1]].join(', '));
+    if (d === first) c.style.gridColumnStart = x.wd + 1;
+    if (d === now) c.setAttribute('aria-current', 'date');
+    grid.append(c);
+    if (x.festivals.length) { const li = el('li'), f = button('item', x.festivals.map(f => f.name).join(', '), () => go(dayId(d))); f.append(el('small', '', `${n} ${MONTHS[m]}, ${WEEK[x.wd]}వారం`)); li.append(f); feasts.append(li); }
+  }
+  const key = el('p', 'key');
+  for (const [cls, sign, name] of [...Object.entries(MARK).map(([k, v]) => [k, ...v]), ['feast', '★', 'పండుగ']]) { const s = el('span'); s.append(el('i', cls, sign), ' ' + name); key.append(s); }
+  card.append(grid, key); box.append(card);
+  if (feasts.children.length) box.append(el('h2', '', 'ఈ నెల పండుగలు'), feasts);
+  return box;
+}
+
+function yearPage(y) {
+  const box = el('div', 'list'), card = el('div', 'month'), grid = el('div', 'months');
+  card.append(stepper(String(y), null, y > FIRST ? () => go('calendar/' + (y - 1)) : null, y < LAST ? () => go('calendar/' + (y + 1)) : null, ['ముందు సంవత్సరం', 'తర్వాత సంవత్సరం']));
+  MONTHS.forEach((name, m) => grid.append(button('', name, () => go(monthId(y, m)))));
+  card.append(grid); box.append(tabs('క్యాలెండర్'), card); return box;
+}
+
+function dayPage(d) {
+  const x = Panchangam.day(d), more = Panchangam.details(d), [y, m, n] = dateOf(d), box = el('div', 'read'), bar = el('div', 'bar'), art = el('article', 'panchangam');
+  const before = button('size', '‹', () => go(dayId(d - 1))), after = button('size', '›', () => go(dayId(d + 1)));
+  before.setAttribute('aria-label', 'ముందు రోజు'); after.setAttribute('aria-label', 'తర్వాత రోజు');
+  before.disabled = y === FIRST && m === 0 && n === 1; after.disabled = y === LAST && m === 11 && n === 31;
+  bar.append(button('back', '‹ నెల', () => go(monthId(y, m))), before, after);
+  art.append(el('h1', '', `${WEEK[x.wd]}వారం\n${n} ${MONTHS[m]} ${y}`), el('p', 'about', `${masam(x.month)}, ${x.bright ? 'శుక్ల' : 'కృష్ణ'} పక్షం\nశ్రీ ${YEARS[x.year]} నామ సంవత్సరం`));
+  for (const f of x.festivals) {
+    const known = FESTIVALS.find(z => z.id === 'pandugalu/' + f.id);
+    art.append(el('p', 'badge feast', '★ ' + f.name));
+    if (known && f === x.festivals.find(z => z.id === f.id)) art.append(button('next prayers', `${known.name} ప్రార్థనలు ›`, () => go(known.id)));
+  }
+  art.append(el('p', 'badge ' + x.mark, (x.festivals.length ? 'కొత్త పనులకు: ' : '') + MARK[x.mark].join(' ')));
+  const part = (title, rows) => { const s = el('section'); s.append(el('h2', '', title)); for (const [name, text, mark] of rows) { const r = el('div', 'row' + (mark ? ' ' + mark : '')); r.append(el('b', '', name), el('span', '', text)); s.append(r); } art.append(s); };
+  const until = (p, i, all) => p.end >= x.next ? (i ? `${said(all[i - 1].end, d)} నుండి` : 'రోజంతా') : (i ? 'ఆ తర్వాత ' : '') + `${said(p.end, d)} వరకు`;
+  part('తిథి', x.tithis.map((p, i, all) => [p.name, `${until(p, i, all)}\n${p.why}`, p.mark]));
+  part('నక్షత్రం', more.stars.map((p, i, all) => [p.name, until(p, i, all)]));
+  part('ఈ సమయాల్లో మంచి పని మొదలుపెట్టకూడదు', [['రాహుకాలం', [more.rahu]], ['యమగండం', [more.yama]], ['దుర్ముహూర్తం', more.durmuhurtam], ['వర్జ్యం', more.varjyam]].map(([name, times]) => [name, times.map(t => between(t, d)).join('\n') || 'ఈ రోజు లేదు']));
+  part('సూర్యుడు', [['సూర్యోదయం', said(x.rise, d)], ['సూర్యాస్తమయం', said(x.set, d)]]);
+  art.append(el('p', 'about end', 'సమయాలు హైదరాబాద్‌కు. పెళ్ళి, గృహప్రవేశం వంటి ముహూర్తాలకు పంతులుగారిని అడగండి.'));
+  box.append(bar, art); return box;
+}
+
+let shown = 0; // the day the open calendar page was drawn
+function calendar(id) {
+  const [y, m, d] = (id.split('/')[1] || '').split('-').map(Number), now = dateOf(shown = today());
+  if (!(y >= FIRST && y <= LAST)) return monthPage(now[0], now[1]);
+  if (!m) return yearPage(y);
+  if (!d) return monthPage(y, Math.min(12, m) - 1);
+  return dayPage(Panchangam.dayNumber(y, m - 1, d));
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && isCalendar(here) && shown !== today()) route(); });
+const isCalendar = id => /^calendar(\/|$)/.test(id || '');
+
 const ALL = [...PRAYERS.filter(p => p.id !== 'gita' && !p.items), ...VENKATESWARA, ...GITA, ...FESTIVALS.flatMap(f => f.items)], scrolled = {};
 let here = null;
 function route() {
@@ -191,8 +289,8 @@ function route() {
   clearTimeout(saving); saving = 0; open = null; // already saved: by now the phone may have jumped to the top
   stop();
   view.replaceChildren(p ? reader(p) : f ? list(f.name, f.items, f.back ?? 'pandugalu') : id === 'gita' ? list('భగవద్గీత', GITA, '')
-    : id === 'pandugalu' ? list('పండుగలు', FESTIVALS) : list('నిత్య పూజ', PRAYERS));
-  document.title = p ? p.title || p.name : f ? f.name : 'నిత్య పూజ';
+    : isCalendar(id) ? calendar(id) : id === 'pandugalu' ? list('పండుగలు', FESTIVALS) : list('నిత్య పూజ', PRAYERS));
+  document.title = p ? p.title || p.name : f ? f.name : isCalendar(id) ? 'క్యాలెండర్' : 'నిత్య పూజ';
   here = id; reading = !!p;
   scrollTo(0, p ? 0 : scrolled[id] || 0);
   if (p) { open = p.text || p.id; returnToPlace(); }

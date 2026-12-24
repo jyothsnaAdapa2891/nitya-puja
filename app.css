@@ -10,8 +10,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:-5px}
 /* list of prayers */
 .list{background:var(--kumkum);min-height:100dvh;padding:calc(var(--top) + 20px) 16px calc(var(--bottom) + 28px);max-width:640px;margin:auto}
 .list h1{color:#fff;font-size:32px;line-height:1.5;text-align:center;margin-bottom:16px;font-weight:700}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--kumkum-deep);border-radius:16px;padding:6px;margin-bottom:18px}
-.tab{min-height:60px;border-radius:12px;background:none;color:#fff;font-size:23px;font-weight:700;line-height:1.4}
+.tabs{display:grid;grid-template-columns:repeat(3,auto);gap:6px;background:var(--kumkum-deep);border-radius:16px;padding:6px;margin-bottom:18px}
+.tab{min-height:60px;border-radius:12px;background:none;color:#fff;font-size:19px;font-weight:700;line-height:1.4;padding:4px 2px;white-space:nowrap}
 .tab[aria-current]{background:var(--paper);color:var(--kumkum)}
 .list ul{list-style:none;padding:0;display:grid;gap:12px}
 .item{width:100%;min-height:72px;padding:12px 18px;background:var(--pasupu);border-radius:14px;font-size:23px;line-height:1.45;font-weight:700;text-align:left;box-shadow:0 4px 0 var(--pasupu-line)}
@@ -44,3 +44,35 @@ article h2{font-size:1.05em;color:var(--kumkum);text-align:center;margin:1.6em 0
 .player-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 6px 14px;background:var(--kumkum-deep);font-size:17px;line-height:1.35}
 #stop{min-height:48px;padding:4px 16px;border-radius:10px;background:#fff;color:var(--kumkum-deep);font-size:19px;font-weight:700;white-space:nowrap}
 #sound{display:block;width:100%;height:56px}
+
+/* calendar */
+.good{--c:#d3ecc8;--t:#123d0c}.mixed{--c:#fde7a9;--t:#4a3200}.bad{--c:#f6cbc6;--t:#6b0d10}.feast{--c:var(--kumkum);--t:#fff}
+.today{margin-bottom:14px}
+.month{background:var(--paper);border-radius:16px;padding:8px 4px 14px;margin:0 -10px}
+.stepper{display:flex;align-items:center;gap:6px}
+.step{flex:none;width:56px;height:56px;border-radius:12px;background:var(--kumkum);color:#fff;font-size:30px;line-height:1}
+.step:disabled{opacity:.35}
+.list .step-title{flex:1;min-height:56px;margin:0;background:none;color:var(--kumkum);font-size:23px;font-weight:700;line-height:1.4;display:flex;align-items:center;justify-content:center}
+.masam{white-space:pre-line;text-align:center;font-size:17px;line-height:1.5;color:var(--quiet);margin:4px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.week{text-align:center;font-size:14px;line-height:1.8;color:var(--quiet);font-weight:700}
+.day{position:relative;min-height:62px;padding:3px 0 2px;border-radius:9px;background:var(--c);color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.day b{font-size:21px;line-height:1.25}
+.day i{position:absolute;top:1px;right:4px;font-size:11px;font-style:normal;line-height:1.5}
+.day span{font-size:11.5px;line-height:1.5;white-space:nowrap}
+.day .long{font-size:10.5px;line-height:1.65}
+.day[aria-current]{outline:3px solid var(--ink);outline-offset:-3px}
+.month button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:17px;line-height:1.5;margin-top:12px}
+.key i{display:inline-block;width:26px;height:26px;border-radius:6px;background:var(--c);color:var(--t);font-size:14px;font-style:normal;line-height:26px;text-align:center}
+.list h2{color:#fff;font-size:23px;line-height:1.5;margin:22px 0 10px}
+.months{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px 6px 0}
+.months button{min-height:64px;border-radius:12px;background:var(--pasupu);font-size:21px;font-weight:700}
+.panchangam h1,.panchangam .about{white-space:pre-line}
+.badge{background:var(--c);color:var(--t);border-radius:14px;padding:10px 14px;text-align:center;font-size:1.15em;font-weight:700;line-height:1.5;margin-bottom:10px}
+.panchangam .prayers{margin:0 0 10px}
+.panchangam h2{text-align:left;margin:1.2em 0 .4em;line-height:1.5}
+.row{border-radius:12px;padding:10px 14px;margin-bottom:8px;background:var(--c,#f5eee0);color:var(--t,var(--ink));line-height:1.55}
+.row b{display:block}
+.row span{white-space:pre-line;font-size:.92em}
+.panchangam .end{margin:1.6em 0 0}
