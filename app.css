@@ -1,0 +1,46 @@
+:root{--kumkum:#7a1022;--kumkum-deep:#560a17;--pasupu:#f7b71d;--pasupu-line:#d9960a;--paper:#fffdf7;--ink:#1f1410;--quiet:#6b4a3f;
+  --read:22px;--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--kumkum)}
+body{font-family:"Kohinoor Telugu","Telugu Sangam MN","Noto Sans Telugu",system-ui,sans-serif;color:var(--ink);min-height:100dvh;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+[hidden]{display:none!important}
+
+/* list of prayers */
+.list{background:var(--kumkum);min-height:100dvh;padding:calc(var(--top) + 20px) 16px calc(var(--bottom) + 28px);max-width:640px;margin:auto}
+.list h1{color:#fff;font-size:32px;line-height:1.5;text-align:center;margin-bottom:16px;font-weight:700}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--kumkum-deep);border-radius:16px;padding:6px;margin-bottom:18px}
+.tab{min-height:60px;border-radius:12px;background:none;color:#fff;font-size:23px;font-weight:700;line-height:1.4}
+.tab[aria-current]{background:var(--paper);color:var(--kumkum)}
+.list ul{list-style:none;padding:0;display:grid;gap:12px}
+.item{width:100%;min-height:72px;padding:12px 18px;background:var(--pasupu);border-radius:14px;font-size:23px;line-height:1.45;font-weight:700;text-align:left;box-shadow:0 4px 0 var(--pasupu-line)}
+.item:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pasupu-line)}
+.item small{display:block;font-size:17px;font-weight:500;color:#4a2a06}
+.home{background:var(--kumkum-deep);color:#fff;min-height:56px;padding:8px 18px;border-radius:14px;font-size:20px;margin-bottom:14px}
+
+/* reading */
+.read{background:var(--paper);min-height:100dvh}
+.bar{position:sticky;top:0;z-index:2;background:var(--kumkum);padding:calc(var(--top) + 8px) 10px 10px;display:flex;gap:8px}
+.bar button{min-height:54px;border-radius:12px;background:var(--kumkum-deep);color:#fff;font-size:19px;padding:4px 14px;white-space:nowrap}
+.bar .back{margin-right:auto}
+.bar .play{background:var(--pasupu);color:var(--ink);font-weight:700;flex:1}
+.bar .size{min-width:52px;padding:4px 8px}
+.bar .size:disabled{opacity:.45}
+article{max-width:680px;margin:auto;padding:22px 18px calc(var(--bottom) + 48px);font-size:var(--read);line-height:1.75}
+.playing article{padding-bottom:calc(var(--bottom) + 170px)}
+article h1{font-size:1.25em;line-height:1.5;color:var(--kumkum);text-align:center;margin-bottom:.9em}
+article h2{font-size:1.05em;color:var(--kumkum);text-align:center;margin:1.6em 0 .8em}
+.verse{margin-bottom:1.15em}
+.verse div{padding-left:.8em;text-indent:-.8em;overflow-wrap:anywhere}
+.prose div{padding-left:0;text-indent:0}
+.who{font-weight:700;color:var(--kumkum);margin-bottom:.2em}
+.note{font-size:.8em;color:var(--quiet);margin-bottom:.1em}
+.about{font-size:17px;line-height:1.6;color:var(--quiet);text-align:center;margin:-.4em 0 1.4em}
+.next{display:block;width:100%;min-height:64px;margin-top:32px;border-radius:14px;background:var(--pasupu);font-size:21px;font-weight:700;padding:10px 16px}
+
+/* player */
+#player{position:fixed;left:0;right:0;bottom:0;z-index:3;background:#000;color:#fff;padding-bottom:var(--bottom)}
+.player-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 6px 14px;background:var(--kumkum-deep);font-size:17px;line-height:1.35}
+#stop{min-height:48px;padding:4px 16px;border-radius:10px;background:#fff;color:var(--kumkum-deep);font-size:19px;font-weight:700;white-space:nowrap}
+#sound{display:block;width:100%;height:56px}

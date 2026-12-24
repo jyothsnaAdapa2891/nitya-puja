@@ -1,0 +1,173 @@
+'use strict';
+const VENKATESWARA = Object.entries({
+  suprabhatam: 'వేంకటేశ్వర సుప్రభాతం', venkatesa: 'వేంకటేశ్వర స్తోత్రం', prapatti: 'వేంకటేశ్వర ప్రపత్తి', mangalasasanam: 'వేంకటేశ్వర మంగళాశాసనం',
+  venkatesa12: 'వేంకటేశ ద్వాదశనామ స్తోత్రం', venkatesakaravalamba: 'వేంకటేశ కరావలంబ స్తోత్రం', vajrakavacham: 'వేంకటేశ్వర వజ్రకవచ స్తోత్రం',
+  venkatesa108: 'వేంకటేశ్వర అష్టోత్తర శతనామ స్తోత్రం', venkatesa108n: 'వేంకటేశ్వర అష్టోత్తర శతనామావళి',
+}).map(([text, name]) => ({ id: 'venkateswara/' + text, text, name }));
+const PRAYERS = [
+  { id: 'vishnu', name: 'విష్ణు సహస్రనామం' },
+  { id: 'hanuman', name: 'హనుమాన్ చాలీసా' },
+  { id: 'lalita', name: 'లలితా సహస్రనామం' },
+  { id: 'kanakadhara', name: 'కనకధారా స్తోత్రం' },
+  { id: 'mahalakshmi', name: 'మహాలక్ష్మ్యష్టకం' },
+  { id: 'lakshmi108', name: 'లక్ష్మీ అష్టోత్తర శతనామ స్తోత్రం' },
+  { id: 'gita', name: 'భగవద్గీత', sub: '18 అధ్యాయాలు' },
+  { id: 'sankata', name: 'సంకటనాశన గణేశ స్తోత్రం' },
+  { id: 'runa', name: 'ఋణ విమోచన గణేశ స్తోత్రం' },
+  { id: 'panchamukha', name: 'శివ పంచముఖ ధ్యానం' },
+  { id: 'panchakshara', name: 'శివ పంచాక్షర స్తోత్రం' },
+  { id: 'govindanamalu', name: 'గోవింద నామాలు' },
+  { id: 'venkateswara', name: 'వేంకటేశ్వర స్వామి పూజ', sub: 'సుప్రభాతం, స్తోత్రాలు, 108 నామాలు', items: VENKATESWARA, back: '' },
+  { id: 'manidvipa', name: 'మణిద్వీప వర్ణన', sub: 'దేవీభాగవతం – సంస్కృత శ్లోకాలు' },
+  { id: 'manidvipasong', name: 'మణిద్వీప వర్ణన', sub: 'తెలుగు పాట' },
+  { id: 'harathi', name: 'మంగళ హారతి', sub: 'శ్రీ మహాలక్ష్మి – క్షీరాబ్ధి కన్యకకు' },
+  { id: 'ramaharathi', name: 'మంగళ హారతి', sub: 'శ్రీరామ – రామచంద్రాయ జనకరాజజా' },
+  { id: 'lalitaharathi', name: 'లలితా మంగళహారతి' },
+];
+const GITA = [
+  'గీతా ధ్యానం', 'అర్జునవిషాదయోగః', 'సాంఖ్యయోగః', 'కర్మయోగః', 'జ్ఞానయోగః', 'కర్మసన్న్యాసయోగః', 'ధ్యానయోగః', 'జ్ఞానవిజ్ఞానయోగః', 'అక్షరబ్రహ్మయోగః', 'రాజవిద్యా రాజగుహ్యయోగః', 'విభూతియోగః', 'విశ్వరూపదర్శనయోగః', 'భక్తియోగః', 'క్షేత్రక్షేత్రజ్ఞవిభాగయోగః', 'గుణత్రయవిభాగయోగః', 'పురుషోత్తమయోగః', 'దైవాసురసంపద్విభాగయోగః', 'శ్రద్ధాత్రయవిభాగయోగః', 'మోక్షసన్న్యాసయోగః',
+].map((yoga, n) => ({ id: 'gita-' + n, n, name: n ? `అధ్యాయం ${n}` : yoga, sub: n ? yoga : '', title: n ? `అధ్యాయం ${n} – ${yoga}` : yoga }));
+
+// Festivals and their prayers, in the order of "సర్వదేవతా స్తోత్ర మంజరి" pages 13-14
+const NAMES = {
+  annapurna: 'అన్నపూర్ణాష్టకం', surya108: 'సూర్య అష్టోత్తరం', surya: 'సూర్య స్తోత్రం',
+  linga: 'లింగాష్టకం', bilva: 'బిల్వాష్టకం', markandeya: 'మార్కండేయ స్తోత్రం', mrityunjaya: 'మహామృత్యుంజయ స్తోత్రం',
+  lakshmi108: 'లక్ష్మీ అష్టోత్తర శతనామ స్తోత్రం', lakshmi1000: 'లక్ష్మీ సహస్రనామ స్తోత్రం', lakshmi108n: 'లక్ష్మీ అష్టోత్తర శతనామావళి',
+  rama108: 'శ్రీరామ అష్టోత్తరం', rama8: 'రామాష్టకం', ramaraksha: 'శ్రీరామరక్షా స్తోత్రం', rama108n: 'రామాష్టోత్తర శతనామావళి',
+  hanuman12: 'హనుమత్ ద్వాదశనామములు', manyu: 'మన్యు సూక్తం', hanumatsuktam: 'హనుమత్ సూక్తం', badabanala: 'హనుమత్ బడబానల స్తోత్రం', hanuman: 'హనుమాన్ చాలీసా', anjaneya108n: 'ఆంజనేయాష్టోత్తర శతనామావళి',
+  mahalakshmi: 'మహాలక్ష్మ్యష్టకం', lakshmi12: 'లక్ష్మీ ద్వాదశ నామ స్తోత్రం', lakshmistuti: 'లక్ష్మీ స్తుతి', srisuktam: 'శ్రీ సూక్తం', kanakadhara: 'కనకధారా స్తోత్రం',
+  navanaga: 'నవనాగ నామ స్తోత్రం', sarpa: 'సర్ప ప్రార్థన', sarpasuktam: 'సర్ప సూక్తం', naga108n: 'నాగేంద్రాష్టోత్తర శతనామావళి',
+  kubera108n: 'కుబేర అష్టోత్తర శతనామావళి', bhusuktam: 'భూ సూక్తం', nilasuktam: 'నీళా సూక్తం',
+  krishna8a: 'కృష్ణాష్టక స్తోత్రం', krishna8b: 'కృష్ణాష్టకం', govinda8: 'గోవిందాష్టకం', gopala: 'గోపాల స్తుతి', krishna108: 'కృష్ణ అష్టోత్తరం',
+  ganapatidhyanam: 'గణపతి ధ్యానం', siddhivinayaka: 'సిద్ధి వినాయక ప్రార్థన', runa: 'ఋణ విమోచన గణేశ స్తోత్రం', gananayaka: 'గణనాయకాష్టకం',
+  saraswatiprarthana: 'సరస్వతీ ప్రార్థన', sharada: 'శారదా స్తోత్రం', saraswatisuktam: 'సరస్వతీ సూక్తం', saraswati: 'సరస్వతీ స్తోత్రం', saraswatistuti: 'సరస్వతీ స్తుతి', saraswati108: 'సరస్వత్యష్టోత్తర శతనామ స్తోత్రం',
+  navadurga: 'నవదుర్గా స్తుతి', durgasuktam: 'దుర్గా సూక్తం', durga8: 'దుర్గాష్టకం', durga7: 'దుర్గా సప్తశ్లోకీ', durgaapad: 'దుర్గా ఆపదుద్ధారాష్టకం', durgaarjuna: 'అర్జునకృత దుర్గా స్తుతి', durga108n: 'దుర్గా అష్టోత్తర శతనామావళి',
+  lalita5: 'లలితా పంచకం', lalitastuti: 'లలితా స్తుతి', manidvipa: 'మణిద్వీప వర్ణన', lalita108n: 'లలితాష్టోత్తర శతనామావళి',
+  skanda16: 'సుబ్రహ్మణ్య షోడశ నామ స్తోత్రం', skanda5: 'సుబ్రహ్మణ్య పంచరత్న స్తోత్రం', skanda: 'సుబ్రహ్మణ్య స్తోత్రం', karavalamba: 'సుబ్రహ్మణ్య కరావలంబ స్తోత్రం', skanda108n: 'సుబ్రహ్మణ్యాష్టోత్తర శతనామావళి', valli108n: 'వల్ల్యష్టోత్తర శతనామావళి', devasena108n: 'దేవసేనాష్టోత్తర శతనామావళి',
+  gajendra: 'గజేంద్ర మోక్షణం', vishnu28: 'విష్ణు అష్టావింశతి నామ స్తోత్రం', ranganatha: 'రంగనాథాష్టకం', achyuta: 'అచ్యుతాష్టకం', madhura: 'మధురాష్టకం', panduranga: 'పాండురంగాష్టకం', vishnu: 'విష్ణు సహస్రనామం', ashtakshari: 'అష్టాక్షరీ మంత్రం', dvadashakshari: 'నారాయణ ద్వాదశాక్షరీ మంత్రం', vishnu108n: 'విష్ణు అష్టోత్తర శతనామావళి',
+};
+const SUBS = { manidvipa: 'దేవీభాగవతం – సంస్కృత శ్లోకాలు' };
+const FESTIVALS = [
+  ['sankranti', 'సంక్రాంతి', 'annapurna'],
+  ['rathasaptami', 'రథసప్తమి', 'surya108 surya'],
+  ['shivaratri', 'మహాశివరాత్రి', 'linga bilva markandeya mrityunjaya'],
+  ['ugadi', 'ఉగాది', 'lakshmi108 lakshmi1000'],
+  ['ramanavami', 'శ్రీరామ నవమి', 'rama108 rama8 ramaraksha rama108n'],
+  ['hanumajjayanti', 'హనుమజ్జయంతి', 'hanuman12 manyu hanumatsuktam badabanala hanuman anjaneya108n'],
+  ['akshaya', 'అక్షయ తృతీయ', 'mahalakshmi lakshmi12 lakshmistuti srisuktam kanakadhara lakshmi108 lakshmi108n'],
+  ['nagapanchami', 'నాగుల పంచమి', 'navanaga sarpa sarpasuktam naga108n'],
+  ['varalakshmi', 'వరలక్ష్మీ వ్రతం', 'lakshmi12 lakshmi108 lakshmi1000 lakshmi108n kubera108n bhusuktam nilasuktam'],
+  ['krishnashtami', 'శ్రీ కృష్ణాష్టమి', 'krishna8a krishna8b govinda8 gopala krishna108'],
+  ['vinayakachavithi', 'వినాయక చవితి', 'ganapatidhyanam siddhivinayaka runa gananayaka'],
+  ['navaratri', 'దేవీ నవరాత్రులు', 'saraswatiprarthana sharada saraswatisuktam saraswati saraswatistuti saraswati108 navadurga durgasuktam durga8 durga7 durgaapad durgaarjuna durga108n lalita5 lalitastuti manidvipa lalita108n'],
+  ['deepavali', 'దీపావళి', 'lakshmi12 lakshmi108 lakshmi1000 lakshmi108n kubera108n'],
+  ['nagulachavithi', 'నాగుల చవితి', 'navanaga sarpa sarpasuktam naga108n'],
+  ['subrahmanya', 'సుబ్రహ్మణ్య షష్ఠి', 'skanda16 skanda5 skanda karavalamba skanda108n valli108n devasena108n'],
+  ['mukkoti', 'ముక్కోటి ఏకాదశి', 'gajendra vishnu28 ranganatha achyuta madhura panduranga vishnu ashtakshari dvadashakshari vishnu108n'],
+].map(([id, name, ids]) => ({ id: 'pandugalu/' + id, name, items: ids.split(' ').map(x => ({ id: `pandugalu/${id}/${x}`, text: x, name: NAMES[x], sub: SUBS[x] })) }));
+
+const view = document.getElementById('view'), player = document.getElementById('player');
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const button = (cls, text, fn) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; };
+const go = id => { location.hash = id ? '#' + id : '#'; };
+
+const SIZES = [18, 20, 22, 25, 28, 32, 36];
+let size = 2;
+try { const s = localStorage.getItem('size'); if (s !== null && SIZES[+s]) size = +s; } catch {}
+const applySize = () => document.documentElement.style.setProperty('--read', SIZES[size] + 'px');
+
+// A prayer shows once the app has its words or a recording of it
+const ready = p => p.items || p.id === 'gita' || TEXTS[p.text || p.id] || AUDIO.has(p.text || p.id);
+
+function list(title, items, back) {
+  const box = el('div', 'list');
+  if (back != null) box.append(button('home', '‹ వెనుకకు', () => go(back)), el('h1', '', title));
+  else {
+    const tabs = el('nav', 'tabs');
+    for (const [name, id] of [['నిత్య పూజ', ''], ['పండుగలు', 'pandugalu']]) {
+      const b = button('tab', name, () => go(id));
+      if (name === title) b.setAttribute('aria-current', 'page');
+      tabs.append(b);
+    }
+    box.append(tabs);
+  }
+  const ul = el('ul');
+  for (const p of items.filter(ready)) {
+    const b = button('item', p.name, () => go(p.id));
+    if (p.sub) b.append(el('small', '', p.sub));
+    const li = el('li'); li.append(b); ul.append(li);
+  }
+  box.append(ul); return box;
+}
+
+function reader(p) {
+  const box = el('div', 'read'), bar = el('div', 'bar'), art = el('article'), text = p.text || p.id;
+  const less = button('size', 'అ−', () => resize(-1)), more = button('size', 'అ+', () => resize(1));
+  less.setAttribute('aria-label', 'అక్షరాలు చిన్నవి'); more.setAttribute('aria-label', 'అక్షరాలు పెద్దవి');
+  const mark = () => { less.disabled = size === 0; more.disabled = size === SIZES.length - 1; };
+  function resize(d) {
+    // keep the verse being read in place while the letters change size
+    const top = bar.getBoundingClientRect().bottom, at = [...art.children].find(c => c.getBoundingClientRect().bottom > top);
+    const before = at && at.getBoundingClientRect().top;
+    size = Math.min(SIZES.length - 1, Math.max(0, size + d));
+    applySize(); mark();
+    if (at) scrollBy(0, at.getBoundingClientRect().top - before);
+    try { localStorage.setItem('size', size); } catch {}
+  }
+  mark();
+  bar.append(button('back', '‹ వెనుకకు', () => go(p.n != null ? 'gita' : p.id.split('/').slice(0, -1).join('/'))));
+  if (AUDIO.has(text)) bar.append(button('play', '▶ వినండి', () => play(p, text)));
+  bar.append(less, more);
+  art.append(el('h1', '', p.title || p.name));
+  if (p.sub && p.n == null) art.append(el('p', 'about', p.sub));
+  if (!TEXTS[text]) art.append(el('p', 'about', 'ఇది వినడానికి మాత్రమే.'));
+  for (const b of TEXTS[text] || []) {
+    if (b.t === 'h') art.append(el('h2', '', b.x));
+    else if (b.t === 's') art.append(el('p', 'who', b.x));
+    else if (b.t === 'n') art.append(el('p', 'note', '(' + b.x + ')'));
+    else { const lines = b.x.split('\n'), v = el('div', lines.length === 1 && b.x.length > 90 ? 'verse prose' : 'verse'); for (const l of lines) v.append(el('div', '', l.replace(/ (?=\|)|(?<=\|\|) (?=[౦-౯])/g, '\u00a0'))); art.append(v); }
+  }
+  const next = p.n != null && GITA[p.n + 1];
+  if (next) art.append(button('next', `${next.name} ›`, () => go(next.id)));
+  box.append(bar, art); return box;
+}
+
+const sound = document.getElementById('sound'), hint = document.getElementById('player-title');
+function play(p, text) {
+  hint.textContent = p.title || p.name;
+  sound.src = `audio/${text}.m4a?v=${AUDIO.get(text)}`; // AUDIO is in recordings.js
+  sound.play().catch(() => {});
+  player.hidden = false; document.body.classList.add('playing');
+}
+sound.onerror = () => { if (!player.hidden) hint.textContent = 'వినడానికి ఇంటర్నెట్ కావాలి. చదవడానికి అవసరం లేదు.'; };
+function stop() { player.hidden = true; sound.pause(); sound.removeAttribute('src'); sound.load(); document.body.classList.remove('playing'); }
+document.getElementById('stop').onclick = stop;
+
+// keep the screen on while a prayer is open
+let lock = null, reading = false;
+async function awake() {
+  try {
+    if (reading && !lock && document.visibilityState === 'visible' && navigator.wakeLock) {
+      lock = await navigator.wakeLock.request('screen'); lock.onrelease = () => { lock = null; };
+    } else if (!reading && lock) await lock.release();
+  } catch {}
+}
+document.addEventListener('visibilitychange', awake);
+
+const ALL = [...PRAYERS.filter(p => p.id !== 'gita' && !p.items), ...VENKATESWARA, ...GITA, ...FESTIVALS.flatMap(f => f.items)], scrolled = {};
+let here = null;
+function route() {
+  const id = location.hash.slice(1), p = ALL.find(x => x.id === id && ready(x)), f = [...FESTIVALS, ...PRAYERS].find(x => x.id === id && x.items);
+  if (here !== null && !reading) scrolled[here] = scrollY; // come back to the same place in a list
+  stop();
+  view.replaceChildren(p ? reader(p) : f ? list(f.name, f.items, f.back ?? 'pandugalu') : id === 'gita' ? list('భగవద్గీత', GITA, '')
+    : id === 'pandugalu' ? list('పండుగలు', FESTIVALS) : list('నిత్య పూజ', PRAYERS));
+  document.title = p ? p.title || p.name : f ? f.name : 'నిత్య పూజ';
+  here = id; reading = !!p;
+  scrollTo(0, p ? 0 : scrolled[id] || 0); awake();
+}
+addEventListener('hashchange', route);
+history.scrollRestoration = 'manual';
+applySize(); route();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
