@@ -18,6 +18,7 @@ const PRAYERS = [
   { id: 'panchakshara', name: 'శివ పంచాక్షర స్తోత్రం' },
   { id: 'govindanamalu', name: 'గోవింద నామాలు' },
   { id: 'venkateswara', name: 'వేంకటేశ్వర స్వామి పూజ', sub: 'సుప్రభాతం, స్తోత్రాలు, 108 నామాలు', items: VENKATESWARA, back: '' },
+  { id: 'manjari', name: 'సర్వదేవతా స్తోత్ర మంజరి', sub: 'దేవతల వారీగా స్తోత్రాలు', items: [], back: '' }, // filled from MANJARI
   { id: 'manidvipa', name: 'మణిద్వీప వర్ణన', sub: 'దేవీభాగవతం – సంస్కృత శ్లోకాలు' },
   { id: 'manidvipasong', name: 'మణిద్వీప వర్ణన', sub: 'తెలుగు పాట' },
   { id: 'harathi', name: 'మంగళ హారతి', sub: 'శ్రీ మహాలక్ష్మి – క్షీరాబ్ధి కన్యకకు' },
@@ -65,6 +66,29 @@ const FESTIVALS = [
   ['subrahmanya', 'సుబ్రహ్మణ్య షష్ఠి', 'skanda16 skanda5 skanda karavalamba skanda108n valli108n devasena108n'],
   ['mukkoti', 'ముక్కోటి ఏకాదశి', 'gajendra vishnu28 ranganatha achyuta madhura panduranga vishnu ashtakshari dvadashakshari vishnu108n'],
 ].map(([id, name, ids]) => ({ id: 'pandugalu/' + id, name, items: ids.split(' ').map(x => ({ id: `pandugalu/${id}/${x}`, text: x, name: NAMES[x], sub: SUBS[x] })) }));
+
+// The book by deity: the Ganapati chapter in the order of page 15, the rest from pages 13-14 and 319
+Object.assign(NAMES, {
+  sankata: 'సంకటనాశన గణేశ స్తోత్రం', ganapati16: 'షోడశ గణపతి నామ స్తోత్రం', ganesha5: 'గణేశ పంచరత్నం', ganapatisuktam: 'గణపతి సూక్తం',
+  ganapati108: 'విఘ్నేశ్వర అష్టోత్తర శతనామ స్తోత్రం', ganapati108n: 'విఘ్నేశ్వర అష్టోత్తర శతనామావళి',
+  gakara108: 'గకార గణపతి అష్టోత్తర శతనామ స్తోత్రం', gakara108n: 'గకార గణపతి అష్టోత్తర శతనామావళి', gita7: 'సప్తశ్లోకీ గీత',
+});
+const MANJARI = [
+  ['ganapati', 'గణపతి', 'ganapatidhyanam siddhivinayaka ganapati16 ganesha5 sankata runa ganapatisuktam gananayaka ganapati108 ganapati108n gakara108 gakara108n'],
+  ['surya', 'సూర్యుడు', 'surya108 surya'],
+  ['shiva', 'శివుడు', 'linga bilva markandeya mrityunjaya'],
+  ['vishnu', 'విష్ణువు', 'vishnu28 ranganatha achyuta madhura panduranga vishnu ashtakshari dvadashakshari gajendra vishnu108n'],
+  ['rama', 'శ్రీరాముడు', 'rama108 rama8 ramaraksha rama108n'],
+  ['krishna', 'శ్రీ కృష్ణుడు', 'krishna8a krishna8b govinda8 gopala krishna108 gita7'],
+  ['hanuman', 'ఆంజనేయ స్వామి', 'hanuman12 manyu hanumatsuktam badabanala hanuman anjaneya108n'],
+  ['lakshmi', 'లక్ష్మీ దేవి, కుబేరుడు', 'mahalakshmi lakshmi12 lakshmistuti srisuktam kanakadhara lakshmi108 lakshmi1000 lakshmi108n bhusuktam nilasuktam kubera108n'],
+  ['saraswati', 'సరస్వతీ దేవి', 'saraswatiprarthana sharada saraswatisuktam saraswati saraswatistuti saraswati108'],
+  ['durga', 'దుర్గా దేవి, అన్నపూర్ణ', 'navadurga durgasuktam durga8 durga7 durgaapad durgaarjuna durga108n annapurna'],
+  ['lalita', 'లలితా దేవి', 'lalita5 lalitastuti manidvipa lalita108n'],
+  ['subrahmanya', 'సుబ్రహ్మణ్య స్వామి', 'skanda16 skanda5 skanda karavalamba skanda108n valli108n devasena108n'],
+  ['naga', 'నాగ దేవత', 'navanaga sarpa sarpasuktam naga108n'],
+].map(([id, name, ids]) => ({ id: 'manjari/' + id, name, back: 'manjari', items: ids.split(' ').map(x => ({ id: `manjari/${id}/${x}`, text: x, name: NAMES[x], sub: SUBS[x] })) }));
+PRAYERS.find(p => p.id === 'manjari').items = MANJARI;
 
 const view = document.getElementById('view'), player = document.getElementById('player');
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -127,7 +151,7 @@ function reader(p) {
     if (b.t === 'h') art.append(el('h2', '', b.x));
     else if (b.t === 's') art.append(el('p', 'who', b.x));
     else if (b.t === 'n') art.append(el('p', 'note', '(' + b.x + ')'));
-    else { const lines = b.x.split('\n'), v = el('div', lines.length === 1 && b.x.length > 90 ? 'verse prose' : 'verse'); for (const l of lines) v.append(el('div', '', l.replace(/ (?=\|)|(?<=\|\|) (?=[౦-౯])/g, '\u00a0'))); art.append(v); }
+    else { const lines = b.x.split('\n'), v = el('div', lines.length === 1 && b.x.length > 90 ? 'verse prose' : 'verse'); for (const l of lines) v.append(el('div', '', l.replace(/ (?=\|)|(?<=\|\|) (?=[౦-౯])/g, '\u00a0').replace(/”(?=[ఀ-౿])/g, '”\u2060'))); art.append(v); }
   }
   const next = p.n != null && GITA[p.n + 1];
   if (next) art.append(button('next', `${next.name} ›`, () => go(next.id)));
@@ -281,10 +305,10 @@ function calendar(id) {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && isCalendar(here) && shown !== today()) route(); });
 const isCalendar = id => /^calendar(\/|$)/.test(id || '');
 
-const ALL = [...PRAYERS.filter(p => p.id !== 'gita' && !p.items), ...VENKATESWARA, ...GITA, ...FESTIVALS.flatMap(f => f.items)], scrolled = {};
+const ALL = [...PRAYERS.filter(p => p.id !== 'gita' && !p.items), ...VENKATESWARA, ...GITA, ...[...FESTIVALS, ...MANJARI].flatMap(f => f.items)], scrolled = {};
 let here = null;
 function route() {
-  const id = location.hash.slice(1), p = ALL.find(x => x.id === id && ready(x)), f = [...FESTIVALS, ...PRAYERS].find(x => x.id === id && x.items);
+  const id = location.hash.slice(1), p = ALL.find(x => x.id === id && ready(x)), f = [...FESTIVALS, ...MANJARI, ...PRAYERS].find(x => x.id === id && x.items);
   if (here !== null && !reading) scrolled[here] = scrollY; // come back to the same place in a list
   clearTimeout(saving); saving = 0; open = null; // already saved: by now the phone may have jumped to the top
   stop();
