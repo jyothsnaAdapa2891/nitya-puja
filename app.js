@@ -4,6 +4,37 @@ const VENKATESWARA = Object.entries({
   venkatesa12: 'వేంకటేశ ద్వాదశనామ స్తోత్రం', venkatesakaravalamba: 'వేంకటేశ కరావలంబ స్తోత్రం', vajrakavacham: 'వేంకటేశ్వర వజ్రకవచ స్తోత్రం',
   venkatesa108: 'వేంకటేశ్వర అష్టోత్తర శతనామ స్తోత్రం', venkatesa108n: 'వేంకటేశ్వర అష్టోత్తర శతనామావళి',
 }).map(([text, name]) => ({ id: 'venkateswara/' + text, text, name }));
+// Harathi songs: the Telugu ones by deity, then the Sanskrit mangalams
+const HARATHULU = [
+  ['vinayakaharathi', 'శ్రీ శంభుతనయునకు', 'వినాయకుడు – వినాయక చవితి హారతి'],
+  ['harathi', 'క్షీరాబ్ధి కన్యకకు', 'మహాలక్ష్మి – అన్నమాచార్య'],
+  ['lalitaharathi', 'లలితా మంగళహారతి', 'లలితా దేవి'],
+  ['vengamamba', 'ముత్యాల హారతి', 'శ్రీ పన్నగాద్రి వర – తరిగొండ వెంగమాంబ'],
+  ['govindaharathi', 'మంగళము గోవిందునకు', 'వేంకటేశ్వర స్వామి – అన్నమాచార్య'],
+  ['sumukha', 'సుముఖ మంగళము', 'వేంకటేశ్వర స్వామి – అన్నమాచార్య'],
+  ['ramaharathi', 'రామచంద్రాయ జనకరాజజా', 'శ్రీరాముడు – రామదాసు'],
+  ['patikiharathi', 'పతికి హారతీ రే సీతా', 'శ్రీరాముడు – త్యాగరాజు'],
+  ['patikimangala', 'పతికి మంగళ హారతిరే', 'శ్రీరాముడు – త్యాగరాజు'],
+  ['janaki', 'జానకీ నాయక నీకు', 'శ్రీరాముడు – త్యాగరాజు'],
+  ['maramachandra', 'మా రామచంద్రునికి', 'శ్రీరాముడు – త్యాగరాజు'],
+  ['jayamangalam1', 'జయ మంగళం – మంగళం అవని సుతా', 'శ్రీరాముడు – త్యాగరాజు'],
+  ['jayamangalam2', 'జయ మంగళం – మా రామచంద్రునకు', 'శ్రీరాముడు – త్యాగరాజు'],
+  ['jayamangalam3', 'జయ మంగళం – కరుణా రసాక్షాయ', 'శ్రీరాముడు – త్యాగరాజు'],
+  ['sobhane', 'శోభానే శోభానే', 'శ్రీరాముడు – త్యాగరాజు'],
+  ['adhyatma', 'మంగళం శుభమంగళం', 'శ్రీరాముడు – అధ్యాత్మ రామాయణ కీర్తన'],
+  ['makulamuna', 'మా కులమున కిహ పరమొసగిన', 'శ్రీ కృష్ణుడు – త్యాగరాజు'],
+  ['namarupa', 'నీ నామ రూపములకు', 'శ్రీహరి – త్యాగరాజు'],
+  ['jagadeesa', 'ఓం జయ జగదీశ హరే', 'విష్ణువు – హిందీ హారతి'],
+  ['ganapatimangalam', 'గణపతి మంగళాష్టకం', 'సంస్కృత శ్లోకాలు'],
+  ['shivamangalam', 'శివ మంగళాష్టకం', 'సంస్కృత శ్లోకాలు'],
+  ['venkatesamangalam', 'వేంకటేశ మంగళాష్టకం', 'సంస్కృత శ్లోకాలు'],
+  ['ramamangalam', 'భద్రాద్రి రామ మంగళాశాసనం', 'సంస్కృత శ్లోకాలు'],
+  ['narasimhamangalam', 'లక్ష్మీనృసింహ మంగళం', 'సంస్కృత శ్లోకాలు'],
+  ['hanumanmangalam', 'హనుమాన్ మంగళాష్టకం', 'సంస్కృత శ్లోకాలు'],
+  ['skandamangalam', 'సుబ్రహ్మణ్య మంగళాష్టకం', 'సంస్కృత శ్లోకాలు'],
+  ['navagrahamangalam', 'నవగ్రహ మంగళాష్టకం', 'సంస్కృత శ్లోకాలు'],
+  ['raghavendramangalam', 'రాఘవేంద్ర మంగళాష్టకం', 'సంస్కృత శ్లోకాలు'],
+].map(([text, name, sub]) => ({ id: 'harathulu/' + text, text, name, sub }));
 const PRAYERS = [
   { id: 'vishnu', name: 'విష్ణు సహస్రనామం' },
   { id: 'hanuman', name: 'హనుమాన్ చాలీసా' },
@@ -21,9 +52,7 @@ const PRAYERS = [
   { id: 'manjari', name: 'సర్వదేవతా స్తోత్ర మంజరి', sub: 'దేవతల వారీగా స్తోత్రాలు', items: [], back: '' }, // filled from MANJARI
   { id: 'manidvipa', name: 'మణిద్వీప వర్ణన', sub: 'దేవీభాగవతం – సంస్కృత శ్లోకాలు' },
   { id: 'manidvipasong', name: 'మణిద్వీప వర్ణన', sub: 'తెలుగు పాట' },
-  { id: 'harathi', name: 'మంగళ హారతి', sub: 'శ్రీ మహాలక్ష్మి – క్షీరాబ్ధి కన్యకకు' },
-  { id: 'ramaharathi', name: 'మంగళ హారతి', sub: 'శ్రీరామ – రామచంద్రాయ జనకరాజజా' },
-  { id: 'lalitaharathi', name: 'లలితా మంగళహారతి' },
+  { id: 'harathulu', name: 'మంగళ హారతి పాటలు', sub: 'దేవతల మంగళ హారతులు, మంగళాష్టకాలు', items: HARATHULU, back: '' },
 ];
 const GITA = [
   'గీతా ధ్యానం', 'అర్జునవిషాదయోగః', 'సాంఖ్యయోగః', 'కర్మయోగః', 'జ్ఞానయోగః', 'కర్మసన్న్యాసయోగః', 'ధ్యానయోగః', 'జ్ఞానవిజ్ఞానయోగః', 'అక్షరబ్రహ్మయోగః', 'రాజవిద్యా రాజగుహ్యయోగః', 'విభూతియోగః', 'విశ్వరూపదర్శనయోగః', 'భక్తియోగః', 'క్షేత్రక్షేత్రజ్ఞవిభాగయోగః', 'గుణత్రయవిభాగయోగః', 'పురుషోత్తమయోగః', 'దైవాసురసంపద్విభాగయోగః', 'శ్రద్ధాత్రయవిభాగయోగః', 'మోక్షసన్న్యాసయోగః',
@@ -305,7 +334,7 @@ function calendar(id) {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && isCalendar(here) && shown !== today()) route(); });
 const isCalendar = id => /^calendar(\/|$)/.test(id || '');
 
-const ALL = [...PRAYERS.filter(p => p.id !== 'gita' && !p.items), ...VENKATESWARA, ...GITA, ...[...FESTIVALS, ...MANJARI].flatMap(f => f.items)], scrolled = {};
+const ALL = [...PRAYERS.filter(p => p.id !== 'gita' && !p.items), ...VENKATESWARA, ...HARATHULU, ...GITA, ...[...FESTIVALS, ...MANJARI].flatMap(f => f.items)], scrolled = {};
 let here = null;
 function route() {
   const id = location.hash.slice(1), p = ALL.find(x => x.id === id && ready(x)), f = [...FESTIVALS, ...MANJARI, ...PRAYERS].find(x => x.id === id && x.items);
