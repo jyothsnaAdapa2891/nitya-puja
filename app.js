@@ -50,8 +50,9 @@ const PRAYERS = [
   { id: 'govindanamalu', name: 'గోవింద నామాలు' },
   { id: 'venkateswara', name: 'వేంకటేశ్వర స్వామి పూజ', sub: 'సుప్రభాతం, స్తోత్రాలు, 108 నామాలు', items: VENKATESWARA, back: '' },
   { id: 'manjari', name: 'సర్వదేవతా స్తోత్ర మంజరి', sub: 'దేవతల వారీగా స్తోత్రాలు', items: [], back: '' }, // filled from MANJARI
+  // The song's writer is not known, so its words stay on Wikisource (a fixed copy of the page) until they are typed from the family's book
+  { id: 'manidvipasong', name: 'మణిద్వీప వర్ణన', sub: 'తెలుగు పాట – ఇంటర్నెట్ కావాలి', link: 'https://te.m.wikisource.org/w/index.php?oldid=447672' },
   { id: 'manidvipa', name: 'మణిద్వీప వర్ణన', sub: 'దేవీభాగవతం – సంస్కృత శ్లోకాలు' },
-  { id: 'manidvipasong', name: 'మణిద్వీప వర్ణన', sub: 'తెలుగు పాట' },
   { id: 'harathulu', name: 'మంగళ హారతి పాటలు', sub: 'దేవతల మంగళ హారతులు, మంగళాష్టకాలు', items: HARATHULU, back: '' },
 ];
 const GITA = [
@@ -142,13 +143,16 @@ function tabs(title) {
   return nav;
 }
 
+// Opens a page outside the app; the phone shows it over the app with its own close button
+const outside = (p, text) => { const a = el('a', 'item', text); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; return a; };
+
 function list(title, items, back) {
   const box = el('div', 'list');
   if (back != null) box.append(button('home', '‹ వెనుకకు', () => go(back)), el('h1', '', title));
   else box.append(tabs(title));
   const ul = el('ul');
-  for (const p of items.filter(ready)) {
-    const b = button('item', p.name, () => go(p.id));
+  for (const p of items.filter(p => p.link || ready(p))) {
+    const b = ready(p) ? button('item', p.name, () => go(p.id)) : outside(p, p.name);
     if (p.sub) b.append(el('small', '', p.sub));
     const li = el('li'); li.append(b); ul.append(li);
   }
@@ -175,7 +179,7 @@ function reader(p) {
   bar.append(less, more);
   art.append(el('h1', '', p.title || p.name));
   if (p.sub && p.n == null) art.append(el('p', 'about', p.sub));
-  if (!TEXTS[text]) art.append(el('p', 'about', 'ఇది వినడానికి మాత్రమే.'));
+  if (!TEXTS[text]) art.append(p.link ? outside(p, 'పాట చదవండి') : el('p', 'about', 'ఇది వినడానికి మాత్రమే.'));
   for (const b of TEXTS[text] || []) {
     if (b.t === 'h') art.append(el('h2', '', b.x));
     else if (b.t === 's') art.append(el('p', 'who', b.x));
