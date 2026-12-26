@@ -5,40 +5,26 @@ const VENKATESWARA = Object.entries({
   venkatesa108: 'వేంకటేశ్వర అష్టోత్తర శతనామ స్తోత్రం', venkatesa108n: 'వేంకటేశ్వర అష్టోత్తర శతనామావళి',
 }).map(([text, name]) => ({ id: 'venkateswara/' + text, text, name }));
 // Harathi songs: the Telugu ones by deity, then the Sanskrit mangalams
+// Only the songs Amma asked for, in her order. One with no words and no link stays hidden until it gets words or a recording.
 const HARATHULU = [
-  ['vinayakaharathi', 'శ్రీ శంభుతనయునకు', 'వినాయకుడు – వినాయక చవితి హారతి'],
-  ['harathi', 'క్షీరాబ్ధి కన్యకకు', 'మహాలక్ష్మి – అన్నమాచార్య'],
-  ['lalitaharathi', 'లలితా మంగళహారతి', 'లలితా దేవి'],
-  ['vengamamba', 'ముత్యాల హారతి', 'శ్రీ పన్నగాద్రి వర – తరిగొండ వెంగమాంబ'],
-  ['govindaharathi', 'మంగళము గోవిందునకు', 'వేంకటేశ్వర స్వామి – అన్నమాచార్య'],
-  ['sumukha', 'సుముఖ మంగళము', 'వేంకటేశ్వర స్వామి – అన్నమాచార్య'],
-  ['ramaharathi', 'రామచంద్రాయ జనకరాజజా', 'శ్రీరాముడు – రామదాసు'],
-  ['patikiharathi', 'పతికి హారతీ రే సీతా', 'శ్రీరాముడు – త్యాగరాజు'],
-  ['patikimangala', 'పతికి మంగళ హారతిరే', 'శ్రీరాముడు – త్యాగరాజు'],
-  ['janaki', 'జానకీ నాయక నీకు', 'శ్రీరాముడు – త్యాగరాజు'],
-  ['maramachandra', 'మా రామచంద్రునికి', 'శ్రీరాముడు – త్యాగరాజు'],
-  ['jayamangalam1', 'జయ మంగళం – మంగళం అవని సుతా', 'శ్రీరాముడు – త్యాగరాజు'],
-  ['jayamangalam2', 'జయ మంగళం – మా రామచంద్రునకు', 'శ్రీరాముడు – త్యాగరాజు'],
-  ['jayamangalam3', 'జయ మంగళం – కరుణా రసాక్షాయ', 'శ్రీరాముడు – త్యాగరాజు'],
-  ['sobhane', 'శోభానే శోభానే', 'శ్రీరాముడు – త్యాగరాజు'],
-  ['adhyatma', 'మంగళం శుభమంగళం', 'శ్రీరాముడు – అధ్యాత్మ రామాయణ కీర్తన'],
-  ['makulamuna', 'మా కులమున కిహ పరమొసగిన', 'శ్రీ కృష్ణుడు – త్యాగరాజు'],
-  ['namarupa', 'నీ నామ రూపములకు', 'శ్రీహరి – త్యాగరాజు'],
-  ['jagadeesa', 'ఓం జయ జగదీశ హరే', 'విష్ణువు – హిందీ హారతి'],
-  ['ganapatimangalam', 'గణపతి మంగళాష్టకం', 'సంస్కృత శ్లోకాలు'],
-  ['shivamangalam', 'శివ మంగళాష్టకం', 'సంస్కృత శ్లోకాలు'],
-  ['venkatesamangalam', 'వేంకటేశ మంగళాష్టకం', 'సంస్కృత శ్లోకాలు'],
-  ['ramamangalam', 'భద్రాద్రి రామ మంగళాశాసనం', 'సంస్కృత శ్లోకాలు'],
-  ['narasimhamangalam', 'లక్ష్మీనృసింహ మంగళం', 'సంస్కృత శ్లోకాలు'],
-  ['hanumanmangalam', 'హనుమాన్ మంగళాష్టకం', 'సంస్కృత శ్లోకాలు'],
-  ['skandamangalam', 'సుబ్రహ్మణ్య మంగళాష్టకం', 'సంస్కృత శ్లోకాలు'],
-  ['navagrahamangalam', 'నవగ్రహ మంగళాష్టకం', 'సంస్కృత శ్లోకాలు'],
-  ['raghavendramangalam', 'రాఘవేంద్ర మంగళాష్టకం', 'సంస్కృత శ్లోకాలు'],
-].map(([text, name, sub]) => ({ id: 'harathulu/' + text, text, name, sub }));
+  ['janani', 'జననీ శివకామినీ', 'అమ్మవారి హారతి – ఇంటర్నెట్ కావాలి', 'https://www.haarathi.com/2020/11/siva.html?m=1'],
+  ['seetadri', 'శీతాద్రి శిఖరాన', 'లలితా దేవి హారతి – ఇంటర్నెట్ కావాలి', 'https://hithokthi.com/viewstotra.php?g_id=37&cat_id=6&story_id=14180'],
+  ['sowbhagyalakshmi', 'సౌభాగ్యలక్ష్మీ రావమ్మా', 'లక్ష్మీదేవి – ఇంటర్నెట్ కావాలి', 'https://hindudevotionalsongs.blogspot.com/2011/09/lakshmi-harathi-songs-lyrics-in-telugu.html?m=1'],
+  ['shivamangalam', 'శివ మంగళాష్టకం', 'భవాయ చంద్రచూడాయ'],
+  ['navadurgaharathi', 'మంగళం జయమంగళం', 'నవదుర్గామాత హారతి'],
+  ['chakrapuram', 'శ్రీచక్రపురమందు', 'లలితా దేవి హారతి – ఇంటర్నెట్ కావాలి', 'https://www.haarathi.com/2020/11/chakrapuram.html?m=1'],
+  ['sirulichu', 'సిరులిచ్చు శ్రీలక్ష్మి జయమంగళం', 'వరలక్ష్మీ దేవి హారతి'],
+  ['mangalamanare', 'మంగళమని మంగళమనరే', 'మంగళ హారతి'],
+  ['etlaninnu', 'ఎట్లా నిన్నెత్తుకొందునమ్మా', 'లక్ష్మీదేవి – ఇంటర్నెట్ కావాలి', 'https://ammanerpinapatalu.blogspot.com/2016/01/blog-post_12.html?m=1'],
+  ['shukravaram', 'శుక్రవారపు లక్ష్మి రావమ్మా', 'లక్ష్మీదేవి'],
+  ['shivudantaru', 'శివుడంటారు భవుడంటారు', 'శివుడు'],
+  ['kasturiranga', 'కస్తూరి రంగ రంగా', 'శ్రీ కృష్ణుడు'],
+  ['mahalakshmiyata', 'శ్రీ మహాలక్ష్మియట', 'చూడరమ్మ సతులారా – అన్నమాచార్య'],
+].map(([text, name, sub, link]) => ({ id: 'harathulu/' + text, text, name, sub, link }));
 const PRAYERS = [
   { id: 'vishnu', name: 'విష్ణు సహస్రనామం' },
-  { id: 'hanuman', name: 'హనుమాన్ చాలీసా' },
   { id: 'lalita', name: 'లలితా సహస్రనామం' },
+  { id: 'hanuman', name: 'హనుమాన్ చాలీసా' },
   { id: 'kanakadhara', name: 'కనకధారా స్తోత్రం' },
   { id: 'mahalakshmi', name: 'మహాలక్ష్మ్యష్టకం' },
   { id: 'lakshmi108', name: 'లక్ష్మీ అష్టోత్తర శతనామ స్తోత్రం' },
@@ -52,8 +38,7 @@ const PRAYERS = [
   { id: 'manjari', name: 'సర్వదేవతా స్తోత్ర మంజరి', sub: 'దేవతల వారీగా స్తోత్రాలు', items: [], back: '' }, // filled from MANJARI
   // The song's writer is not known, so its words stay on Wikisource (a fixed copy of the page) until they are typed from the family's book
   { id: 'manidvipasong', name: 'మణిద్వీప వర్ణన', sub: 'తెలుగు పాట – ఇంటర్నెట్ కావాలి', link: 'https://te.m.wikisource.org/w/index.php?oldid=447672' },
-  { id: 'manidvipa', name: 'మణిద్వీప వర్ణన', sub: 'దేవీభాగవతం – సంస్కృత శ్లోకాలు' },
-  { id: 'harathulu', name: 'మంగళ హారతి పాటలు', sub: 'దేవతల మంగళ హారతులు, మంగళాష్టకాలు', items: HARATHULU, back: '' },
+  { id: 'harathulu', name: 'మంగళ హారతి పాటలు', sub: 'అమ్మవారి హారతులు, శివుని, కృష్ణుని పాటలు', items: HARATHULU, back: '' },
 ];
 const GITA = [
   'గీతా ధ్యానం', 'అర్జునవిషాదయోగః', 'సాంఖ్యయోగః', 'కర్మయోగః', 'జ్ఞానయోగః', 'కర్మసన్న్యాసయోగః', 'ధ్యానయోగః', 'జ్ఞానవిజ్ఞానయోగః', 'అక్షరబ్రహ్మయోగః', 'రాజవిద్యా రాజగుహ్యయోగః', 'విభూతియోగః', 'విశ్వరూపదర్శనయోగః', 'భక్తియోగః', 'క్షేత్రక్షేత్రజ్ఞవిభాగయోగః', 'గుణత్రయవిభాగయోగః', 'పురుషోత్తమయోగః', 'దైవాసురసంపద్విభాగయోగః', 'శ్రద్ధాత్రయవిభాగయోగః', 'మోక్షసన్న్యాసయోగః',
